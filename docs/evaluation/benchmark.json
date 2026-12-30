@@ -1,0 +1,86 @@
+{
+  "events": 10000,
+  "training_rows": 6000,
+  "validation_rows": 2000,
+  "test_rows": 2000,
+  "classification": [
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.9735,
+      "macro_f1": 0.9216481098345666,
+      "weighted_f1": 0.975189090460214,
+      "roc_auc": 0.991664402173913,
+      "average_precision": 0.8938148867685789
+    },
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.9705,
+      "macro_f1": 0.9092692251207373,
+      "weighted_f1": 0.9718789036339214,
+      "roc_auc": 0.9573352581521739,
+      "average_precision": 0.8204199654223265
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.971,
+      "macro_f1": 0.9105810382466484,
+      "weighted_f1": 0.9723230429581027,
+      "roc_auc": 0.9892544157608696,
+      "average_precision": 0.8556158615845861
+    }
+  ],
+  "clustering": [
+    {
+      "model": "K-Means",
+      "clusters": 3,
+      "noise_rate": 0.0,
+      "silhouette": 0.1333390220996218,
+      "davies_bouldin": 2.2374495109991503
+    },
+    {
+      "model": "DBSCAN",
+      "clusters": 7,
+      "noise_rate": 0.0535,
+      "silhouette": 0.216657045651599,
+      "davies_bouldin": 1.273254472999883
+    }
+  ],
+  "anomaly_detection": [
+    {
+      "model": "Isolation Forest",
+      "roc_auc": 0.9858322010869566,
+      "average_precision": 0.7717886436484143,
+      "precision": 0.7348066298342542,
+      "recall": 0.83125,
+      "f1": 0.7800586510263929,
+      "flag_rate": 0.0905
+    },
+    {
+      "model": "Local Outlier Factor",
+      "roc_auc": 0.23120584239130432,
+      "average_precision": 0.048324839122494904,
+      "precision": 0.026068821689259645,
+      "recall": 0.15625,
+      "f1": 0.044682752457551385,
+      "flag_rate": 0.4795
+    }
+  ],
+  "correlation": [
+    {
+      "model": "Source + 10-minute window",
+      "groups": 100,
+      "pairwise_precision": 1.0,
+      "pairwise_recall": 1.0,
+      "pairwise_f1": 1.0
+    }
+  ],
+  "notes": [
+    "Classification and anomaly detection use the same chronological hours split. Classification predicts the synthetic ground-truth label. Anomaly thresholds use the 92nd percentile of validation scores.",
+    "Clustering is descriptive and uses the whole corpus. Silhouette and Davies-Bouldin exclude noise. Interpret scores alongside noise rate. A dash indicates an undefined metric.",
+    "Correlation compares event pairs with synthetic incident IDs. Group membership supports analyst review. It does not establish attack attribution.",
+    "Synthetic labels reflect the generator's scenarios. Scores do not establish performance on operational security data.",
+    "Classification highest macro f1 was Logistic Regression (0.922).",
+    "Anomaly detection highest average precision was Isolation Forest (0.772).",
+    "DBSCAN had the highest measured silhouette (0.217) with 5.3% of records treated as noise."
+  ]
+}

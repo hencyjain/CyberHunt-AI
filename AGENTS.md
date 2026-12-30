@@ -1,0 +1,1 @@
+Keep CyberHunt AI focused on historical, authorized log analysis. Preserve raw evidence, enforce record ownership, and report only measurements produced by actual runs. Keep advanced dependencies optional and verify changes through the public API and Streamlit.

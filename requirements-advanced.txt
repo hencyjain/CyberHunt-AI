@@ -1,0 +1,6 @@
+-r requirements.txt
+xgboost==3.0.2
+PyMySQL==1.1.1
+shap==0.47.2
+matplotlib==3.10.3
+seaborn==0.13.2
